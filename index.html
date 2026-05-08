@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Медицинский центр "ИльВен" | Официальный сайт</title>
+    <meta name="description" content="Медицинский центр ИльВен в с. Чекмагуш. Опытные врачи, современные методы лечения, забота и индивидуальный подход. Запись онлайн.">
+    <meta name="keywords" content="Ильвен, Чекмагуш">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        /* Стили только для главной страницы */
+        .hero {
+            background: linear-gradient(135deg, #F8FAFE 0%, #F0F7FF 100%);
+            padding: 60px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .hero-title {
+            font-size: 48px;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+        
+        .hero-title span {
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .hero-text {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            max-width: 90%;
+        }
+        
+        .stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .feature-card i {
+            font-size: 48px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+            }
+            .hero-title {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <i class="fas fa-leaf"></i> ИльВен
+            </a>
+            <div class="mobile-menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="about.html" class="nav-link">О клинике</a>
+                <a href="doctors.html" class="nav-link">Врачи</a>
+                <a href="services.html" class="nav-link">Услуги и цены</a>
+                <a href="reviews.html" class="nav-link">Отзывы</a>
+                <a href="contacts.html" class="nav-link">Контакты</a>
+                <a href="appointment.html" class="btn btn-primary">Записаться онлайн</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-inner">
+            <div>
+                <h1 class="hero-title">
+                    Медицинский центр <span>"ИльВен"</span>
+                </h1>
+                <p class="hero-text">
+                    Забота о самом важном. Опытные врачи, современные методы лечения и индивидуальный подход в с. Чекмагуш.
+                </p>
+                <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                    <a href="appointment.html" class="btn btn-primary btn-large">Записаться на прием</a>
+                    <a href="doctors.html" class="btn btn-outline btn-large">Наши врачи</a>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">2016</div>
+                        <div class="stat-label">год основания</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">10</div>
+                        <div class="stat-label">сотрудников</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">забота о вас</div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <img src="images/ИльВен.jpg" alt="Клиника ИльВен" style="max-width: 100%; border-radius: 30px; box-shadow: var(--shadow-hover);">
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section style="padding: 80px 0;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <h2 style="font-size: 36px; font-weight: 600; margin-bottom: 16px;">Почему выбирают нас</h2>
+                <p style="font-size: 18px; color: var(--text-light); max-width: 700px; margin: 0 auto;">Доверие основано на профессионализме и многолетнем опыте</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-user-md"></i>
+                    <h3 style="font-size: 20px; margin-bottom: 15px;">Опытные врачи</h3>
+                    <p style="color: var(--text-light);">Специалисты с многолетним стажем и профильным образованием</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-heart"></i>
+                    <h3 style="font-size: 20px; margin-bottom: 15px;">Индивидуальный подход</h3>
+                    <p style="color: var(--text-light);">К каждому пациенту — свое внимание и забота</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3 style="font-size: 20px; margin-bottom: 15px;">Удобная запись</h3>
+                    <p style="color: var(--text-light);">Онлайн запись 24/7, работаем без выходных</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="footer-logo">ИльВен</a>
+                    <p class="footer-text">Медицинский центр с заботой о вас и вашем будущем.</p>
+                    <div style="display: flex; gap: 15px;">
+                        <a href="#" style="color: white;"><i class="fab fa-vk"></i></a>
+                        <a href="#" style="color: white;"><i class="fab fa-telegram"></i></a>
+                        <a href="#" style="color: white;"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 20px;">Навигация</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">О клинике</a></li>
+                        <li><a href="doctors.html">Врачи</a></li>
+                        <li><a href="services.html">Услуги и цены</a></li>
+                        <li><a href="reviews.html">Отзывы</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 20px;">Контакты</h4>
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>с. Чекмагуш, ул. Ленина, 74/а</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <span>8(34-796)-3-11-55</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <span>8-937-167-79-55</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@ilven.ru</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="requisites">
+                <p>ООО «ИЛЬВЕН» | ОГРН: 1160280074360 | ИНН: 0249006875 | КПП: 024901001 | Юридический адрес: Республика Башкортостан, Чекмагушевский район, с. Чекмагуш, ул. Октябрьская, д. 14, к. 1 | Директор: Гайнуллин Ильдар Аглямович | Дата регистрации: 07.04.2016</p>
+            </div>
+            
+            <div class="copyright">
+                © 2026 ООО «Ильвен». Имеются противопоказания, необходима консультация специалиста.
+            </div>
+
+             <div style="margin-top: 15px; font-size: 11px;">
+    <a href="admin.php" style="color: rgba(255,255,255,0.4); text-decoration: none;">Админ-панель</a>
+</div>
+
+
+
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

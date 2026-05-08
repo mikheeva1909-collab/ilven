@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отзывы - Ильвен | Центр репродуктивного здоровья</title>
+    <meta name="description" content="Реальные отзывы пациентов о центре репродуктивного здоровья Ильвен в с. Чекмагуш.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .rating-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .rating-card {
+            background: var(--primary);
+            color: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+        
+        .rating-card.accent {
+            background: var(--accent);
+        }
+        
+        .rating-card i {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .rating-number {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .reviews-list {
+            display: grid;
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .review-item {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .review-item::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 60px;
+            color: var(--light-bg);
+            font-family: serif;
+        }
+        
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gray-bg);
+        }
+        
+        .review-author-name {
+            font-weight: 600;
+        }
+        
+        .review-author-source {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <i class="fas fa-leaf"></i> Ильвен
+            </a>
+            <div class="mobile-menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="about.html" class="nav-link">О клинике</a>
+                <a href="doctors.html" class="nav-link">Врачи</a>
+                <a href="services.html" class="nav-link">Услуги и цены</a>
+                <a href="reviews.html" class="nav-link">Отзывы</a>
+                <a href="contacts.html" class="nav-link">Контакты</a>
+                <a href="appointment.html" class="btn btn-primary">Записаться онлайн</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="breadcrumbs">
+        <div class="container">
+            <ul class="breadcrumbs-list">
+                <li><a href="index.html">Главная</a></li>
+                <li>Отзывы</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="page-header">
+        <div class="container">
+            <h1 class="page-title">Отзывы пациентов</h1>
+            <p class="page-subtitle">Мы дорожим вашим доверием и благодарны за каждый отзыв</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Рейтинги с независимых площадок -->
+        <div class="rating-cards">
+            <div class="rating-card">
+                <i class="fab fa-yandex"></i>
+                <div class="rating-number">4.8</div>
+                <div>Яндекс.Карты</div>
+                <div style="margin-top: 10px; opacity: 0.9;">28 отзывов</div>
+            </div>
+            <div class="rating-card accent">
+                <i class="fas fa-map"></i>
+                <div class="rating-number">4.7</div>
+                <div>2ГИС</div>
+                <div style="margin-top: 10px; opacity: 0.9;">15 отзывов</div>
+            </div>
+        </div>
+
+        <!-- Список отзывов -->
+        <div class="reviews-list">
+            <div class="review-item">
+                <p style="margin-bottom: 20px;">Огромная благодарность всему коллективу! Профессионалы своего дела. Особое спасибо Гайнуллину И.А. за чуткое отношение и помощь в решении нашей проблемы. После долгих лет неудач именно здесь мы обрели надежду и стали родителями.</p>
+                <div class="review-author">
+                    <img src="https://images.unsplash.com/placeholder-1x1.png" alt="Avatar" class="review-avatar">
+                    <div>
+                        <div class="review-author-name">Екатерина С.</div>
+                        <div class="review-author-source">Яндекс.Карты, май 2024</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-item">
+                <p style="margin-bottom: 20px;">Хожу в эту клинику уже несколько лет. Всегда чисто, уютно, персонал приветливый. Цены адекватные, врачи выписывают только нужные анализы, не навязывают лишнего. Отдельное спасибо администраторам за отзывчивость.</p>
+                <div class="review-author">
+                    <img src="https://images.unsplash.com/placeholder-1x1.png" alt="Avatar" class="review-avatar">
+                    <div>
+                        <div class="review-author-name">Анна К.</div>
+                        <div class="review-author-source">2ГИС, апрель 2024</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-item">
+                <p style="margin-bottom: 20px;">Профессиональный подход, внимательное отношение. Очень понравилось, что все объясняют доступным языком, без сложных терминов. Спасибо за рождение нашей дочки! Теперь только к вам.</p>
+                <div class="review-author">
+                    <img src="https://images.unsplash.com/placeholder-1x1.png" alt="Avatar" class="review-avatar">
+                    <div>
+                        <div class="review-author-name">Сергей и Ольга М.</div>
+                        <div class="review-author-source">Яндекс.Карты, март 2024</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Кнопка записи -->
+        <div style="text-align: center; margin: 50px 0;">
+            <a href="appointment.html" class="btn btn-primary btn-large">Записаться на прием</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="footer-logo">Ильвен</a>
+                    <p class="footer-text">Центр репродуктивного здоровья с заботой о вас и вашем будущем.</p>
+                    <div style="display: flex; gap: 15px;">
+                        <a href="#" style="color: white;"><i class="fab fa-vk"></i></a>
+                        <a href="#" style="color: white;"><i class="fab fa-telegram"></i></a>
+                        <a href="#" style="color: white;"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 20px;">Навигация</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">О клинике</a></li>
+                        <li><a href="doctors.html">Врачи</a></li>
+                        <li><a href="services.html">Услуги и цены</a></li>
+                        <li><a href="reviews.html">Отзывы</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 20px;">Контакты</h4>
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>с. Чекмагуш, ул. Ленина, 74/а</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <span>+7 (937) 167-79-55</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <span>+7 (34796) 3-11-55</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@ilven.ru</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="requisites">
+                <p>ООО «ИЛЬВЕН» | ОГРН: 1160280074360 | ИНН: 0249006875 | КПП: 024901001 | Юридический адрес: Республика Башкортостан, Чекмагушевский район, с. Чекмагуш, ул. Октябрьская, д. 14, к. 1</p>
+            </div>
+            
+            <div class="copyright">
+                © 2024 ООО «Ильвен». Имеются противопоказания, необходима консультация специалиста.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

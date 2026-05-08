@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги и цены - ИльВен | Медицинский центр</title>
+    <meta name="description" content="Медицинские услуги и цены в центре ИльВен в с. Чекмагуш. Консультации невролога, гастроэнтеролога, хирурга-флеболога, УЗИ диагностика.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .services-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            color: var(--text-light);
+            font-size: 18px;
+        }
+        
+        .prices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .price-category {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .price-category:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .category-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 20px 25px;
+        }
+        
+        .category-header h2 {
+            font-size: 24px;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .category-header i {
+            font-size: 28px;
+        }
+        
+        .services-list {
+            padding: 20px 25px;
+        }
+        
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.2s;
+        }
+        
+        .price-item:last-child {
+            border-bottom: none;
+        }
+        
+        .price-item:hover {
+            background: var(--light-bg);
+            padding-left: 10px;
+            padding-right: 10px;
+            margin: 0 -10px;
+            border-radius: 8px;
+        }
+        
+        .service-info {
+            flex: 1;
+        }
+        
+        .price-name {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 16px;
+            display: block;
+            margin-bottom: 4px;
+        }
+        
+        .price-doctor {
+            font-size: 12px;
+            color: var(--primary);
+            display: block;
+            margin-top: 4px;
+        }
+        
+        .price-description {
+            font-size: 12px;
+            color: var(--text-light);
+            display: block;
+            margin-top: 4px;
+        }
+        
+        .price-value {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 18px;
+            white-space: nowrap;
+        }
+        
+        .note-block {
+            background: var(--light-bg);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin: 40px 0;
+            border-left: 4px solid var(--primary);
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+        
+        .note-block i {
+            font-size: 32px;
+            color: var(--primary);
+        }
+        
+        .note-block p {
+            color: var(--text-light);
+            margin: 0;
+            line-height: 1.6;
+        }
+        
+        .btn-large {
+            padding: 16px 36px;
+            font-size: 16px;
+        }
+        
+        @media (max-width: 768px) {
+            .prices-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .price-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .price-value {
+                align-self: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <i class="fas fa-leaf"></i> ИльВен
+            </a>
+            <div class="mobile-menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="about.html" class="nav-link">О клинике</a>
+                <a href="doctors.html" class="nav-link">Врачи</a>
+                <a href="services.html" class="nav-link">Услуги и цены</a>
+                <a href="reviews.html" class="nav-link">Отзывы</a>
+                <a href="contacts.html" class="nav-link">Контакты</a>
+                <a href="appointment.html" class="btn btn-primary">Записаться онлайн</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="breadcrumbs">
+        <div class="container">
+            <ul class="breadcrumbs-list">
+                <li><a href="index.html">Главная</a></li>
+                <li>Услуги и цены</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="page-header">
+        <div class="container">
+            <h1 class="page-title">Услуги и цены</h1>
+            <p class="page-subtitle">Прозрачное ценообразование. Все цены указаны без скрытых доплат.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="services-intro">
+            <p>Медицинский центр «ИльВен» предлагает широкий спектр медицинских услуг. Приём ведут высококвалифицированные специалисты с многолетним опытом работы.</p>
+        </div>
+        
+        <div class="prices-grid">
+            <!-- Консультации специалистов -->
+            <div class="price-category">
+                <div class="category-header">
+                    <h2><i class="fas fa-user-md"></i> Консультации специалистов</h2>
+                </div>
+                <div class="services-list">
+                    
+                    <div class="price-item">
+                        <div class="service-info">
+                            <span class="price-name">Приём невролога</span>
+                            <span class="price-doctor">Заплахова Оксана Викторовна</span>
+                            <span class="price-description">Врач высшей категории. Лечение головных болей, неврозов, нарушений сна, панических атак</span>
+                        </div>
+                        <div class="price-value">2 500 ₽</div>
+                    </div>
+                    <div class="price-item">
+                        <div class="service-info">
+                            <span class="price-name">Приём гастроэнтеролога</span>
+                            <span class="price-doctor">Ахметова Лилия Тимерьяновна</span>
+                            <span class="price-description">Стаж 27 лет. Лечение гастрита, язвы, панкреатита, холецистита, колита</span>
+                        </div>
+                        <div class="price-value">2 500 ₽</div>
+                    </div>
+                    <div class="price-item">
+                        <div class="service-info">
+                            <span class="price-name">Приём хирурга-флеболога, УЗИ</span>
+                            <span class="price-doctor">Насртдинов Ильмир Галинурович</span>
+                            <span class="price-description">Диагностика и лечение варикоза, болей в ногах, отёков</span>
+                        </div>
+                        <div class="price-value">2 800 ₽</div>
+                    </div>
+                    <div class="price-item">
+                        <div class="service-info">
+                            <span class="price-name">Приём сосудистого хирурга</span>
+                            <span class="price-doctor">Филиппов Дмитрий Маркелович</span>
+                            <span class="price-description">Лечение атеросклероза, тромбоза, заболеваний артерий и вен</span>
+                        </div>
+                        <div class="price-value">2 800 ₽</div>
+                    </div>
+                    <div class="price-item">
+                        <div class="service-info">
+                            <span class="price-name">Приём врача УЗДС</span>
+                            <span class="price-doctor">Губайдуллина Расима Ямилевна</span>
+                            <span class="price-description">Стаж 25 лет. Ультразвуковая диагностика</span>
+                        </div>
+                        <div class="price-value">2 500 ₽</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Диагностика и УЗИ -->
+            <div class="price-category">
+                <div class="category-header">
+                    <h2><i class="fas fa-microscope"></i> Диагностика и УЗИ</h2>
+                </div>
+                <div class="services-list">
+                    <div class="price-item">
+                        <div class="service-info">
+                            <span class="price-name">ЭХО сердца</span>
+                            <span class="price-description">Эхокардиография, исследование сердца</span>
+                        </div>
+                        <div class="price-value">3 000 ₽</div>
+                    </div>
+                    <div class="price-item">
+                        <div class="service-info">
+                            <span class="price-name">УЗДС магистральных артерий головы</span>
+                            <span class="price-description">Ультразвуковое дуплексное сканирование сосудов шеи и головы</span>
+                        </div>
+                        <div class="price-value">2 500 ₽</div>
+                    </div>
+                    <div class="price-item">
+                        <div class="service-info">
+                            <span class="price-name">УЗДС сосудов верхних конечностей</span>
+                            <span class="price-description">Исследование вен и артерий рук</span>
+                        </div>
+                        <div class="price-value">2 500 ₽</div>
+                    </div>
+                    <div class="price-item">
+                        <div class="service-info">
+                            <span class="price-name">УЗДС сосудов нижних конечностей</span>
+                            <span class="price-description">Исследование вен и артерий ног (диагностика варикоза)</span>
+                        </div>
+                        <div class="price-value">2 500 ₽</div>
+                    </div>
+                    <div class="price-item">
+                        <div class="service-info">
+                            <span class="price-name">УЗИ органов малого таза</span>
+                            <span class="price-description">Комплексное исследование</span>
+                        </div>
+                        <div class="price-value">2 000 ₽</div>
+                    </div>
+                    <div class="price-item">
+                        <div class="service-info">
+                            <span class="price-name">Ангиография</span>
+                            <span class="price-description">Рентгенологическое исследование сосудов</span>
+                        </div>
+                        <div class="price-value">по запросу</div>
+                    </div>
+                    <div class="price-item">
+                        <div class="service-info">
+                            <span class="price-name">Плетизмография</span>
+                            <span class="price-description">Исследование сосудистого тонуса и кровотока</span>
+                        </div>
+                        <div class="price-value">по запросу</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Лечение и процедуры -->
+            <div class="price-category">
+                <div class="category-header">
+                    <h2><i class="fas fa-heartbeat"></i> Лечение заболеваний</h2>
+                </div>
+                <div class="services-list">
+                    <div class="price-item">
+                        <div class="service-info">
+                            <span class="price-name">Лечение неврологических заболеваний</span>
+                            <span class="price-description">Острые и хронические сосудистые заболевания головного мозга, невриты, радикулиты, неврозы, панические атаки, нарушения сна, головные боли</span>
+                        </div>
+                        <div class="price-value">от 2 000 ₽</div>
+                    </div>
+                    <div class="price-item">
+                        <div class="service-info">
+                            <span class="price-name">Лечение заболеваний ЖКТ</span>
+                            <span class="price-description">Гастрит, язвенная болезнь, панкреатит, холецистит, колит, дисбактериоз</span>
+                        </div>
+                        <div class="price-value">от 2 000 ₽</div>
+                    </div>
+                    <div class="price-item">
+                        <div class="service-info">
+                            <span class="price-name">Лечение варикоза и заболеваний вен</span>
+                            <span class="price-description">Консервативное лечение, компрессионная терапия</span>
+                        </div>
+                        <div class="price-value">от 3 000 ₽</div>
+                    </div>
+                    <div class="price-item">
+                        <div class="service-info">
+                            <span class="price-name">Лечение заболеваний артерий</span>
+                            <span class="price-description">Атеросклероз, тромбоз, эндартериит</span>
+                        </div>
+                        <div class="price-value">от 3 000 ₽</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="note-block">
+            <i class="fas fa-info-circle"></i>
+            <div>
+                <p><strong>Важная информация:</strong> Точную стоимость уточняйте у администратора. Возможно лечение по полису ОМС. В стоимость включены все необходимые расходные материалы. Действуют программы лояльности для постоянных пациентов.</p>
+                <p style="font-size: 13px; margin-top: 10px;">* Цены указаны ориентировочно. Окончательная стоимость формируется после консультации с врачом.</p>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin: 50px 0;">
+            <a href="appointment.html" class="btn btn-primary btn-large">Записаться на прием</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="footer-logo">ИльВен</a>
+                    <p class="footer-text">Медицинский центр с заботой о вас и вашем будущем.</p>
+                    <div style="display: flex; gap: 15px;">
+                        <a href="#" style="color: white;"><i class="fab fa-vk"></i></a>
+                        <a href="#" style="color: white;"><i class="fab fa-telegram"></i></a>
+                        <a href="#" style="color: white;"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 20px;">Навигация</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">О клинике</a></li>
+                        <li><a href="doctors.html">Врачи</a></li>
+                        <li><a href="services.html">Услуги и цены</a></li>
+                        <li><a href="reviews.html">Отзывы</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 20px;">Контакты</h4>
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>с. Чекмагуш, ул. Ленина, 74/а</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <span>+7 (937) 167-79-55</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <span>+7 (34796) 3-11-55</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@ilven.ru</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="requisites">
+                <p>ООО «ИЛЬВЕН» | ОГРН: 1160280074360 | ИНН: 0249006875 | КПП: 024901001 | Юридический адрес: Республика Башкортостан, Чекмагушевский район, с. Чекмагуш, ул. Октябрьская, д. 14, к. 1</p>
+            </div>
+            
+            <div class="copyright">
+                © 2026 ООО «ИльВен». Имеются противопоказания, необходима консультация специалиста.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

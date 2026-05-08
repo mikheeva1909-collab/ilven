@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О клинике - ИльВен | Медицинский центр</title>
+    <meta name="description" content="Официальная информация о медицинском центре ИльВен в с. Чекмагуш. Лицензии, реквизиты, история.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin: 60px 0;
+        }
+        
+        .requisites-block {
+            background: var(--light-bg);
+            padding: 30px;
+            border-radius: var(--radius);
+        }
+        
+        .legal-badge {
+            background: var(--primary);
+            color: white;
+            padding: 50px;
+            border-radius: var(--radius);
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <i class="fas fa-leaf"></i> ИльВен
+            </a>
+            <div class="mobile-menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="about.html" class="nav-link">О клинике</a>
+                <a href="doctors.html" class="nav-link">Врачи</a>
+                <a href="services.html" class="nav-link">Услуги и цены</a>
+                <a href="reviews.html" class="nav-link">Отзывы</a>
+                <a href="contacts.html" class="nav-link">Контакты</a>
+                <a href="appointment.html" class="btn btn-primary">Записаться онлайн</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="breadcrumbs">
+        <div class="container">
+            <ul class="breadcrumbs-list">
+                <li><a href="index.html">Главная</a></li>
+                <li>О клинике</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="page-header">
+        <div class="container">
+            <h1 class="page-title">О клинике</h1>
+            <p class="page-subtitle">Медицинский центр "ИльВен" в с. Чекмагуш работает с 2016 года</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="about-grid">
+            <div>
+                <img src="images/вид.jpg" alt="Интерьер клиники" style="width: 100%; border-radius: var(--radius); box-shadow: var(--shadow);">
+            </div>
+            <div>
+                <h2 style="font-size: 32px; margin-bottom: 25px;">Официально и надежно</h2>
+                <p style="margin-bottom: 20px; font-size: 16px;">Общество с ограниченной ответственностью «ИЛЬВЕН». <strong></strong>Приезжают специалисты из ведущих клиник, все по предварительной записи:
+Лор, Окулист, Невролог, Уролог, Проктолог, Гинеколог, Кардиолог, Ревматолог, Гастроэнтеролог, Аллерголог, Детский невролог, УЗИ, УЗДС (ЭХО - КГ, МАГ).</p>
+                <p style="margin-bottom: 30px; font-size: 16px;">Наш коллектив — это <strong>10 высококвалифицированных сотрудников</strong>, которые ежедневно заботятся о вашем здоровье. Руководит клиникой основатель и главный врач — <strong>Гайнуллин Ильдар Аглямович.</strong></p>
+                
+                <div class="requisites-block">
+                    <h3 style="margin-bottom: 20px;">Реквизиты</h3>
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr><td style="padding: 8px 0; color: var(--text-light);">ОГРН:</td><td style="padding: 8px 0; font-weight: 600;">1160280074360</td></tr>
+                        <tr><td style="padding: 8px 0; color: var(--text-light);">ИНН:</td><td style="padding: 8px 0; font-weight: 600;">0249006875</td></tr>
+                        <tr><td style="padding: 8px 0; color: var(--text-light);">КПП:</td><td style="padding: 8px 0; font-weight: 600;">024901001</td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="legal-badge">
+            <h2 style="font-size: 28px; margin-bottom: 20px;">Юридический адрес</h2>
+            <p style="font-size: 20px; margin-bottom: 10px;">Республика Башкортостан, Чекмагушевский район, с. Чекмагуш, ул. Октябрьская, д. 14, к. 1</p>
+            <p style="font-size: 16px; opacity: 0.9;">Фактический адрес клиники: с. Чекмагуш, ул. Ленина, 74/а</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="footer-logo">ИльВен</a>
+                    <p class="footer-text">Медицинский центр.</p>
+                    <div style="display: flex; gap: 15px;">
+                        <a href="#" style="color: white;"><i class="fab fa-vk"></i></a>
+                        <a href="#" style="color: white;"><i class="fab fa-telegram"></i></a>
+                        <a href="#" style="color: white;"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 20px;">Навигация</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">О клинике</a></li>
+                        <li><a href="doctors.html">Врачи</a></li>
+                        <li><a href="services.html">Услуги и цены</a></li>
+                        <li><a href="reviews.html">Отзывы</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 20px;">Контакты</h4>
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>с. Чекмагуш, ул. Ленина, 74/а</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <span>+7 (937) 167-79-55</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <span>+7 (34796) 3-11-55</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@ilven.ru</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="requisites">
+                <p>ООО «ИЛЬВЕН» | ОГРН: 1160280074360 | ИНН: 0249006875 | КПП: 024901001 | Юридический адрес: Республика Башкортостан, Чекмагушевский район, с. Чекмагуш, ул. Октябрьская, д. 14, к. 1 | Директор: Гайнуллин Ильдар Аглямович</p>
+            </div>
+            
+            <div class="copyright">
+                © 2026 ООО «Ильвен». Имеются противопоказания, необходима консультация специалиста.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

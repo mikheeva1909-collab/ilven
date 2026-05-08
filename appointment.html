@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запись на прием - ИльВен | Медицинский центр</title>
+    <meta name="description" content="Онлайн запись на прием к врачу в медицинский центр ИльВен в с. Чекмагуш.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .appointment-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            margin: 60px 0;
+        }
+        
+        .appointment-form {
+            background: white;
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+        
+        .form-section {
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .form-section:last-child {
+            border-bottom: none;
+        }
+        
+        .form-section-title {
+            font-size: 20px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .doctor-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .doctor-option {
+            position: relative;
+        }
+        
+        .doctor-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+        
+        .doctor-option label {
+            display: block;
+            padding: 15px;
+            background: var(--light-bg);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .doctor-option input[type="radio"]:checked + label {
+            border-color: var(--primary);
+            background: rgba(74, 144, 226, 0.05);
+        }
+        
+        .date-picker {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 10px 0 20px;
+        }
+        
+        .date-card {
+            min-width: 80px;
+            padding: 12px 5px;
+            background: var(--light-bg);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .date-card.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .time-slots {
+            margin-top: 20px;
+        }
+        
+        .slots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .time-slot {
+            padding: 10px;
+            background: var(--light-bg);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .time-slot.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .sidebar-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .sidebar-card-title {
+            font-size: 18px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-list {
+            list-style: none;
+        }
+        
+        .info-list li {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+        
+        .info-list i {
+            color: var(--accent);
+            width: 20px;
+        }
+        
+        .price-summary {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid var(--border);
+        }
+        
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .price-row.total {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--primary);
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid var(--border);
+        }
+        
+        .message-success {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #28a745;
+        }
+        
+        .message-error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #dc3545;
+        }
+        
+        .btn-large {
+            padding: 16px 36px;
+            font-size: 16px;
+        }
+        
+        @media (max-width: 1024px) {
+            .appointment-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <i class="fas fa-leaf"></i> ИльВен
+            </a>
+            <div class="mobile-menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="about.html" class="nav-link">О клинике</a>
+                <a href="doctors.html" class="nav-link">Врачи</a>
+                <a href="services.html" class="nav-link">Услуги и цены</a>
+                <a href="reviews.html" class="nav-link">Отзывы</a>
+                <a href="contacts.html" class="nav-link">Контакты</a>
+                <a href="appointment.html" class="btn btn-primary">Записаться онлайн</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="breadcrumbs">
+        <div class="container">
+            <ul class="breadcrumbs-list">
+                <li><a href="index.html">Главная</a></li>
+                <li>Запись на прием</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="page-header">
+        <div class="container">
+            <h1 class="page-title">Запись на прием</h1>
+            <p class="page-subtitle">Выберите врача, удобное время и услугу</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="appointment-layout">
+            <!-- Форма записи -->
+            <div class="appointment-form">
+                <form id="appointmentForm">
+                    <!-- Шаг 1: Выбор врача -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">
+                            <i class="fas fa-user-md"></i> 1. Выберите врача
+                        </h3>
+                        <div class="doctor-selector">
+                            <div class="doctor-option">
+                                <input type="radio" name="doctor" id="doc1" value="Гайнуллин Ильдар Аглямович (Директор)" checked>
+                                <label for="doc1">
+                                    <strong>Гайнуллин И.А.</strong><br>
+                                    <small>Директор</small>
+                                </label>
+                            </div>
+                            <div class="doctor-option">
+                                <input type="radio" name="doctor" id="doc2" value="Заплахова Оксана Викторовна (Невролог)">
+                                <label for="doc2">
+                                    <strong>Заплахова О.В.</strong><br>
+                                    <small>Невролог</small>
+                                </label>
+                            </div>
+                            <div class="doctor-option">
+                                <input type="radio" name="doctor" id="doc3" value="Насртдинов Ильмир Галинурович (Хирург-флеболог, УЗИ)">
+                                <label for="doc3">
+                                    <strong>Насртдинов И.Г.</strong><br>
+                                    <small>Хирург-флеболог, УЗИ</small>
+                                </label>
+                            </div>
+                            <div class="doctor-option">
+                                <input type="radio" name="doctor" id="doc4" value="Губайдуллина Расима Ямилевна (Врач УЗДС)">
+                                <label for="doc4">
+                                    <strong>Губайдуллина Р.Я.</strong><br>
+                                    <small>Врач УЗДС</small>
+                                </label>
+                            </div>
+                            <div class="doctor-option">
+                                <input type="radio" name="doctor" id="doc5" value="Филиппов Дмитрий Маркелович (Сосудистый хирург)">
+                                <label for="doc5">
+                                    <strong>Филиппов Д.М.</strong><br>
+                                    <small>Сосудистый хирург</small>
+                                </label>
+                            </div>
+                            <div class="doctor-option">
+                                <input type="radio" name="doctor" id="doc6" value="Ахметова Лилия Тимерьяновна (Гастроэнтеролог)">
+                                <label for="doc6">
+                                    <strong>Ахметова Л.Т.</strong><br>
+                                    <small>Гастроэнтеролог</small>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Шаг 2: Выбор даты -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">
+                            <i class="fas fa-calendar-alt"></i> 2. Выберите дату
+                        </h3>
+                        <div class="date-picker" id="datePicker">
+                            <!-- Даты будут добавлены через JavaScript -->
+                        </div>
+
+                        <div class="time-slots">
+                            <h4>Доступное время:</h4>
+                            <div class="slots-grid" id="timeSlots">
+                                <!-- Время будет добавлено через JavaScript -->
+                            </div>
+                        </div>
+                        <input type="hidden" name="appointment_date" id="appointmentDate">
+                        <input type="hidden" name="appointment_time" id="appointmentTime">
+                    </div>
+
+                    <!-- Шаг 3: Выбор услуги -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">
+                            <i class="fas fa-stethoscope"></i> 3. Выберите услугу
+                        </h3>
+                        <select name="service" class="form-control" id="serviceSelect" style="margin-bottom: 15px;" required>
+                            <option value="">Выберите услугу</option>
+                            <option value="Первичная консультация">Первичная консультация - 2 500 ₽</option>
+                            <option value="Консультация невролога">Консультация невролога - 2 500 ₽</option>
+                            <option value="Консультация гастроэнтеролога">Консультация гастроэнтеролога - 2 500 ₽</option>
+                            <option value="Консультация хирурга-флеболога">Консультация хирурга-флеболога - 2 800 ₽</option>
+                            <option value="Консультация сосудистого хирурга">Консультация сосудистого хирурга - 2 800 ₽</option>
+                            <option value="Консультация репродуктолога">Консультация репродуктолога - 3 000 ₽</option>
+                            <option value="УЗИ диагностика">УЗИ диагностика - 2 000 ₽</option>
+                            <option value="ЭХО сердца">ЭХО сердца - 3 000 ₽</option>
+                            <option value="УЗДС сосудов">УЗДС сосудов - 2 500 ₽</option>
+                        </select>
+                    </div>
+
+                    <!-- Шаг 4: Личные данные -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">
+                            <i class="fas fa-user"></i> 4. Ваши данные
+                        </h3>
+                        
+                        <div style="margin-bottom: 15px;">
+                            <input type="text" name="name" class="form-control" placeholder="ФИО *" required>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <input type="tel" name="phone" class="form-control" placeholder="Телефон *" required>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <input type="email" name="email" class="form-control" placeholder="Email">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <textarea name="message" class="form-control" placeholder="Комментарий (жалобы, пожелания)" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Согласие -->
+                    <div class="checkbox-group" style="margin: 20px 0;">
+                        <input type="checkbox" id="agree" name="agree" required>
+                        <label for="agree">Согласен на обработку персональных данных</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 16px;">Записаться</button>
+                    <div id="formMessage" style="margin-top: 20px;"></div>
+                </form>
+            </div>
+
+            <!-- Сайдбар -->
+            <div>
+                <div class="sidebar-card">
+                    <h3 class="sidebar-card-title">
+                        <i class="fas fa-info-circle"></i> Контакты
+                    </h3>
+                    <ul class="info-list">
+                        <li><i class="fas fa-map-marker-alt"></i> с. Чекмагуш, ул. Ленина, 74/а</li>
+                        <li><i class="fas fa-phone"></i> +7 (937) 167-79-55</li>
+                        <li><i class="fas fa-clock"></i> Пн-Пт: 8:00-19:00, Сб: 8:00-18:00, Вс: 9:00-18:00</li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3 class="sidebar-card-title">
+                        <i class="fas fa-ruble-sign"></i> Предварительная стоимость
+                    </h3>
+                    <div class="price-summary" id="priceSummary">
+                        <div class="price-row">
+                            <span>Услуга</span>
+                            <span id="servicePrice">0 ₽</span>
+                        </div>
+                        <div class="price-row total">
+                            <span>Итого</span>
+                            <span id="totalPrice">0 ₽</span>
+                        </div>
+                    </div>
+                    <p style="font-size: 13px; color: var(--text-light); margin-top: 10px;">* Окончательная стоимость после консультации</p>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3 class="sidebar-card-title">
+                        <i class="fas fa-exclamation-triangle"></i> Важно
+                    </h3>
+                    <ul class="info-list">
+                        <li><i class="fas fa-check"></i> При себе иметь паспорт и полис</li>
+                        <li><i class="fas fa-check"></i> Опоздание более 15 минут - перенос записи</li>
+                        <li><i class="fas fa-check"></i> Возможно лечение по ОМС</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="footer-logo">ИльВен</a>
+                    <p class="footer-text">Медицинский центр с заботой о вас и вашем будущем.</p>
+                    <div style="display: flex; gap: 15px;">
+                        <a href="#" style="color: white;"><i class="fab fa-vk"></i></a>
+                        <a href="#" style="color: white;"><i class="fab fa-telegram"></i></a>
+                        <a href="#" style="color: white;"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 20px;">Навигация</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">О клинике</a></li>
+                        <li><a href="doctors.html">Врачи</a></li>
+                        <li><a href="services.html">Услуги и цены</a></li>
+                        <li><a href="reviews.html">Отзывы</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 20px;">Контакты</h4>
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>с. Чекмагуш, ул. Ленина, 74/а</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <span>+7 (937) 167-79-55</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <span>+7 (34796) 3-11-55</span>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@ilven.ru</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="requisites">
+                <p>ООО «ИЛЬВЕН» | ОГРН: 1160280074360 | ИНН: 0249006875 | КПП: 024901001 | Юридический адрес: Республика Башкортостан, Чекмагушевский район, с. Чекмагуш, ул. Октябрьская, д. 14, к. 1</p>
+            </div>
+            
+            <div class="copyright">
+                © 2026 ООО «ИльВен». Имеются противопоказания, необходима консультация специалиста.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Цены на услуги
+        const servicePrices = {
+            'Первичная консультация': 2500,
+            'Консультация невролога': 2500,
+            'Консультация гастроэнтеролога': 2500,
+            'Консультация хирурга-флеболога': 2800,
+            'Консультация сосудистого хирурга': 2800,
+            'Консультация репродуктолога': 3000,
+            'УЗИ диагностика': 2000,
+            'ЭХО сердца': 3000,
+            'УЗДС сосудов': 2500
+        };
+        
+        // Генерация дат на ближайшие 7 дней
+        function generateDates() {
+            const datePicker = document.getElementById('datePicker');
+            const dates = [];
+            
+            for (let i = 0; i < 7; i++) {
+                const date = new Date();
+                date.setDate(date.getDate() + i);
+                
+                const dayNames = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+                const months = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+                
+                const dayName = dayNames[date.getDay()];
+                const dayNum = date.getDate();
+                const month = months[date.getMonth()];
+                const fullDate = date.toISOString().split('T')[0];
+                
+                dates.push({
+                    dayName: dayName,
+                    dayNum: dayNum,
+                    month: month,
+                    fullDate: fullDate
+                });
+            }
+            
+            datePicker.innerHTML = dates.map((date, index) => `
+                <div class="date-card ${index === 0 ? 'selected' : ''}" data-date="${date.fullDate}">
+                    <div>${date.dayName}</div>
+                    <div style="font-size: 18px; font-weight: 700;">${date.dayNum}</div>
+                    <div>${date.month}</div>
+                </div>
+            `).join('');
+            
+            document.getElementById('appointmentDate').value = dates[0].fullDate;
+            
+            document.querySelectorAll('.date-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    document.querySelectorAll('.date-card').forEach(c => c.classList.remove('selected'));
+                    this.classList.add('selected');
+                    document.getElementById('appointmentDate').value = this.dataset.date;
+                });
+            });
+        }
+        
+        // Генерация времени
+        function generateTimeSlots() {
+            const timeSlots = document.getElementById('timeSlots');
+            const times = ['09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00'];
+            
+            timeSlots.innerHTML = times.map((time, index) => `
+                <div class="time-slot ${index === 0 ? 'selected' : ''}" data-time="${time}">${time}</div>
+            `).join('');
+            
+            document.getElementById('appointmentTime').value = times[0];
+            
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.addEventListener('click', function() {
+                    document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+                    this.classList.add('selected');
+                    document.getElementById('appointmentTime').value = this.dataset.time;
+                });
+            });
+        }
+        
+        // Обновление цены при выборе услуги
+        function updatePrice() {
+            const serviceSelect = document.getElementById('serviceSelect');
+            const servicePriceSpan = document.getElementById('servicePrice');
+            const totalPriceSpan = document.getElementById('totalPrice');
+            
+            if (!servicePriceSpan || !totalPriceSpan) return;
+            
+            const selectedOption = serviceSelect.options[serviceSelect.selectedIndex];
+            const selectedText = selectedOption.value;
+            const price = servicePrices[selectedText] || 0;
+            
+            if (price > 0 && selectedText !== '') {
+                servicePriceSpan.textContent = price.toLocaleString() + ' ₽';
+                totalPriceSpan.textContent = price.toLocaleString() + ' ₽';
+            } else {
+                servicePriceSpan.textContent = '0 ₽';
+                totalPriceSpan.textContent = '0 ₽';
+            }
+        }
+        
+        function showMessage(message, type) {
+            const messageDiv = document.getElementById('formMessage');
+            messageDiv.innerHTML = `<div class="message-${type}">${message}</div>`;
+            setTimeout(() => {
+                messageDiv.innerHTML = '';
+            }, 5000);
+        }
+        
+        // Отправка формы
+        document.getElementById('appointmentForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Собираем данные формы
+            const formData = new FormData(this);
+            
+            // Добавляем дату и время из скрытых полей
+            formData.append('date', document.getElementById('appointmentDate').value);
+            formData.append('time', document.getElementById('appointmentTime').value);
+            
+            // Проверяем заполнение обязательных полей
+            const name = formData.get('name');
+            const phone = formData.get('phone');
+            const service = formData.get('service');
+            const agree = formData.get('agree');
+            
+            if (!name || !phone) {
+                showMessage('Пожалуйста, заполните имя и телефон', 'error');
+                return;
+            }
+            
+            if (!service) {
+                showMessage('Пожалуйста, выберите услугу', 'error');
+                return;
+            }
+            
+            if (!agree) {
+                showMessage('Пожалуйста, согласитесь на обработку персональных данных', 'error');
+                return;
+            }
+            
+            // Отладка - выводим данные в консоль
+            console.log('Отправка данных:');
+            for (let pair of formData.entries()) {
+                console.log(pair[0] + ': ' + pair[1]);
+            }
+            
+            // Отправляем запрос
+            const submitButton = this.querySelector('button[type="submit"]');
+            const originalText = submitButton.textContent;
+            submitButton.textContent = 'Отправка...';
+            submitButton.disabled = true;
+            
+            try {
+                const response = await fetch('submit_appointment.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const responseText = await response.text();
+                console.log('Ответ сервера (текст):', responseText);
+                
+                let result;
+                try {
+                    result = JSON.parse(responseText);
+                } catch(e) {
+                    console.error('Ошибка парсинга JSON:', e);
+                    if (responseText.includes('<!DOCTYPE html>') || responseText.includes('Parse error')) {
+                        showMessage('Ошибка на сервере. Пожалуйста, попробуйте позже или свяжитесь с нами по телефону.', 'error');
+                    } else {
+                        showMessage('Ошибка: ' + responseText.substring(0, 200), 'error');
+                    }
+                    return;
+                }
+                
+                if (result.success) {
+                    showMessage(result.message, 'success');
+                    this.reset();
+                    
+                    // Обновляем цены
+                    const servicePriceSpan = document.getElementById('servicePrice');
+                    const totalPriceSpan = document.getElementById('totalPrice');
+                    if (servicePriceSpan) servicePriceSpan.textContent = '0 ₽';
+                    if (totalPriceSpan) totalPriceSpan.textContent = '0 ₽';
+                    
+                    // Безопасно сбрасываем выбранного врача
+                    const checkedDoctor = document.querySelector('input[name="doctor"]:checked');
+                    if (checkedDoctor) {
+                        checkedDoctor.checked = false;
+                    }
+                    // Выбираем первого врача
+                    const firstDoctor = document.querySelector('input[name="doctor"]');
+                    if (firstDoctor) {
+                        firstDoctor.checked = true;
+                    }
+                    
+                    // Сбрасываем выбранную дату
+                    const selectedDate = document.querySelector('.date-card.selected');
+                    if (selectedDate) {
+                        selectedDate.classList.remove('selected');
+                        const firstDate = document.querySelector('.date-card');
+                        if (firstDate) {
+                            firstDate.classList.add('selected');
+                            document.getElementById('appointmentDate').value = firstDate.dataset.date;
+                        }
+                    }
+                    
+                    // Сбрасываем выбранное время
+                    const selectedTime = document.querySelector('.time-slot.selected');
+                    if (selectedTime) {
+                        selectedTime.classList.remove('selected');
+                        const firstTime = document.querySelector('.time-slot');
+                        if (firstTime) {
+                            firstTime.classList.add('selected');
+                            document.getElementById('appointmentTime').value = firstTime.dataset.time;
+                        }
+                    }
+                } else {
+                    showMessage(result.message, 'error');
+                }
+            } catch (error) {
+                console.error('Ошибка при отправке:', error);
+                showMessage('Произошла ошибка при отправке: ' + error.message, 'error');
+            } finally {
+                submitButton.textContent = originalText;
+                submitButton.disabled = false;
+            }
+        });
+        
+        // Инициализация
+        generateDates();
+        generateTimeSlots();
+        document.getElementById('serviceSelect').addEventListener('change', updatePrice);
+    </script>
+</body>
+</html>
